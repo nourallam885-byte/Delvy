@@ -1,0 +1,335 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: var(--light-background, 0 0% 100%);
+    --foreground: var(--light-foreground, 20 14.3% 4.1%);
+    --card: var(--light-card, 0 0% 100%);
+    --card-foreground: var(--light-card-foreground, 20 14.3% 4.1%);
+    --popover: var(--light-popover, 0 0% 100%);
+    --popover-foreground: var(--light-popover-foreground, 20 14.3% 4.1%);
+    --primary: var(--light-primary, 34.9 87.5% 57.5%);
+    --primary-foreground: var(--light-primary-foreground, 20 14.3% 4.1%);
+    --secondary: var(--light-secondary, 60 4.8% 95.9%);
+    --secondary-foreground: var(--light-secondary-foreground, 24 9.8% 10%);
+    --muted: var(--light-muted, 60 4.8% 95.9%);
+    --muted-foreground: var(--light-muted-foreground, 25 5.3% 44.7%);
+    --accent: var(--light-accent, 60 4.8% 95.9%);
+    --accent-foreground: var(--light-accent-foreground, 24 9.8% 10%);
+    --destructive: var(--light-destructive, 0 84.2% 60.2%);
+    --destructive-foreground: var(--light-destructive-foreground, 60 9.1% 97.8%);
+    --border: var(--light-border, 20 5.9% 90%);
+    --input: var(--light-input, 20 5.9% 90%);
+    --ring: var(--light-ring, 34.9 87.5% 57.5%);
+    --radius: 1rem;
+  }
+
+  .dark {
+    --background: var(--dark-background, 20 14.3% 4.1%);
+    --foreground: var(--dark-foreground, 60 9.1% 97.8%);
+    --card: var(--dark-card, 24 9.8% 10%);
+    --card-foreground: var(--dark-card-foreground, 60 9.1% 97.8%);
+    --popover: var(--dark-popover, 24 9.8% 10%);
+    --popover-foreground: var(--dark-popover-foreground, 60 9.1% 97.8%);
+    --primary: var(--dark-primary, 34.9 87.5% 57.5%);
+    --primary-foreground: var(--dark-primary-foreground, 20 14.3% 4.1%);
+    --secondary: var(--dark-secondary, 12 6.5% 15.1%);
+    --secondary-foreground: var(--dark-secondary-foreground, 60 9.1% 97.8%);
+    --muted: var(--dark-muted, 12 6.5% 15.1%);
+    --muted-foreground: var(--dark-muted-foreground, 24 5.4% 63.9%);
+    --accent: var(--dark-accent, 12 6.5% 15.1%);
+    --accent-foreground: var(--dark-accent-foreground, 60 9.1% 97.8%);
+    --destructive: var(--dark-destructive, 0 62.8% 30.6%);
+    --destructive-foreground: var(--dark-destructive-foreground, 60 9.1% 97.8%);
+    --border: var(--dark-border, 12 6.5% 15.1%);
+    --input: var(--dark-input, 12 6.5% 15.1%);
+    --ring: var(--dark-ring, 34.9 87.5% 57.5%);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground transition-colors duration-300;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* =============================================
+   RAMADAN THEME
+   ============================================= */
+
+/* Dark Mode Ramadan */
+.ramadan-theme.dark,
+.dark.ramadan-theme,
+.dark .ramadan-theme {
+  --background: 0 0% 4%;
+  --foreground: 43 30% 95%;
+  --card: 0 0% 7%;
+  --card-foreground: 43 30% 95%;
+  --popover: 0 0% 7%;
+  --popover-foreground: 43 30% 95%;
+  --primary: 43 74% 49%;
+  --primary-foreground: 0 0% 0%;
+  --secondary: 43 40% 15%;
+  --secondary-foreground: 43 60% 90%;
+  --muted: 0 0% 12%;
+  --muted-foreground: 43 20% 65%;
+  --accent: 43 50% 12%;
+  --accent-foreground: 43 74% 49%;
+  --border: 43 40% 20%;
+  --input: 43 30% 15%;
+  --ring: 43 74% 49%;
+}
+
+/* Light Mode Ramadan */
+.ramadan-theme:not(.dark),
+.light.ramadan-theme,
+.light .ramadan-theme {
+  --background: 40 30% 97%;
+  --foreground: 20 14.3% 4.1%;
+  --card: 40 20% 99%;
+  --card-foreground: 20 14.3% 4.1%;
+  --popover: 40 20% 99%;
+  --popover-foreground: 20 14.3% 4.1%;
+  --primary: 43 74% 40%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 43 40% 92%;
+  --secondary-foreground: 24 9.8% 10%;
+  --muted: 43 25% 94%;
+  --muted-foreground: 25 5.3% 44.7%;
+  --accent: 43 40% 92%;
+  --accent-foreground: 24 9.8% 10%;
+  --border: 43 30% 82%;
+  --input: 43 20% 88%;
+  --ring: 43 74% 49%;
+}
+
+/*
+  Islamic cross-lattice geometric pattern (matching user reference image).
+  3 levels of opacity:  header & body (lightest) → cards & dialogs (strongest).
+  All scoped under .ramadan-theme so they only apply in Ramadan theme.
+*/
+
+/* ---- Header Pattern (Dark Mode) — lightest ---- */
+.ramadan-theme.dark header,
+.dark.ramadan-theme header {
+  background-image: url("data:image/svg+xml,%3Csvg width='48' height='48' viewBox='0 0 48 48' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23d4af37' stroke-opacity='0.06' stroke-width='0.8'%3E%3Cpath d='M0 12L12 24L0 36'/%3E%3Cpath d='M12 0L24 12L36 0'/%3E%3Cpath d='M48 12L36 24L48 36'/%3E%3Cpath d='M12 48L24 36L36 48'/%3E%3Cpath d='M24 12L36 24L24 36L12 24Z'/%3E%3Cpath d='M0 0L12 0M0 0L0 12'/%3E%3Cpath d='M48 0L36 0M48 0L48 12'/%3E%3Cpath d='M0 48L12 48M0 48L0 36'/%3E%3Cpath d='M48 48L36 48M48 48L48 36'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* ---- Header Pattern (Light Mode) — lightest ---- */
+.ramadan-theme:not(.dark) header {
+  background-image: url("data:image/svg+xml,%3Csvg width='48' height='48' viewBox='0 0 48 48' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23b8860b' stroke-opacity='0.07' stroke-width='0.8'%3E%3Cpath d='M0 12L12 24L0 36'/%3E%3Cpath d='M12 0L24 12L36 0'/%3E%3Cpath d='M48 12L36 24L48 36'/%3E%3Cpath d='M12 48L24 36L36 48'/%3E%3Cpath d='M24 12L36 24L24 36L12 24Z'/%3E%3Cpath d='M0 0L12 0M0 0L0 12'/%3E%3Cpath d='M48 0L36 0M48 0L48 12'/%3E%3Cpath d='M0 48L12 48M0 48L0 36'/%3E%3Cpath d='M48 48L36 48M48 48L48 36'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* ---- Page Background Pattern (Dark Mode) — subtle ---- */
+.ramadan-theme.dark body,
+.dark.ramadan-theme body,
+.ramadan-theme.dark .bg-background,
+.dark.ramadan-theme .bg-background {
+  background-image: url("data:image/svg+xml,%3Csvg width='48' height='48' viewBox='0 0 48 48' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23d4af37' stroke-opacity='0.04' stroke-width='0.8'%3E%3Cpath d='M0 12L12 24L0 36'/%3E%3Cpath d='M12 0L24 12L36 0'/%3E%3Cpath d='M48 12L36 24L48 36'/%3E%3Cpath d='M12 48L24 36L36 48'/%3E%3Cpath d='M24 12L36 24L24 36L12 24Z'/%3E%3Cpath d='M0 0L12 0M0 0L0 12'/%3E%3Cpath d='M48 0L36 0M48 0L48 12'/%3E%3Cpath d='M0 48L12 48M0 48L0 36'/%3E%3Cpath d='M48 48L36 48M48 48L48 36'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* ---- Page Background Pattern (Light Mode) — subtle ---- */
+.ramadan-theme:not(.dark) body,
+.ramadan-theme:not(.dark) .bg-background {
+  background-image: url("data:image/svg+xml,%3Csvg width='48' height='48' viewBox='0 0 48 48' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23b8860b' stroke-opacity='0.05' stroke-width='0.8'%3E%3Cpath d='M0 12L12 24L0 36'/%3E%3Cpath d='M12 0L24 12L36 0'/%3E%3Cpath d='M48 12L36 24L48 36'/%3E%3Cpath d='M12 48L24 36L36 48'/%3E%3Cpath d='M24 12L36 24L24 36L12 24Z'/%3E%3Cpath d='M0 0L12 0M0 0L0 12'/%3E%3Cpath d='M48 0L36 0M48 0L48 12'/%3E%3Cpath d='M0 48L12 48M0 48L0 36'/%3E%3Cpath d='M48 48L36 48M48 48L48 36'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* ---- Card Pattern (Stronger) ---- */
+.ramadan-theme .bg-card,
+.ramadan-theme .card {
+  border: 1px solid rgba(212, 175, 55, 0.15) !important;
+  background-image: url("data:image/svg+xml,%3Csvg width='48' height='48' viewBox='0 0 48 48' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23d4af37' stroke-opacity='0.08' stroke-width='1'%3E%3Cpath d='M0 12L12 24L0 36'/%3E%3Cpath d='M12 0L24 12L36 0'/%3E%3Cpath d='M48 12L36 24L48 36'/%3E%3Cpath d='M12 48L24 36L36 48'/%3E%3Cpath d='M24 12L36 24L24 36L12 24Z'/%3E%3Cpath d='M0 0L12 0M0 0L0 12'/%3E%3Cpath d='M48 0L36 0M48 0L48 12'/%3E%3Cpath d='M0 48L12 48M0 48L0 36'/%3E%3Cpath d='M48 48L36 48M48 48L48 36'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* ---- Dialog Pattern ---- */
+.ramadan-theme [role="dialog"] {
+  border: 1px solid rgba(212, 175, 55, 0.15) !important;
+  background-image: url("data:image/svg+xml,%3Csvg width='48' height='48' viewBox='0 0 48 48' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23d4af37' stroke-opacity='0.08' stroke-width='1'%3E%3Cpath d='M0 12L12 24L0 36'/%3E%3Cpath d='M12 0L24 12L36 0'/%3E%3Cpath d='M48 12L36 24L48 36'/%3E%3Cpath d='M12 48L24 36L36 48'/%3E%3Cpath d='M24 12L36 24L24 36L12 24Z'/%3E%3Cpath d='M0 0L12 0M0 0L0 12'/%3E%3Cpath d='M48 0L36 0M48 0L48 12'/%3E%3Cpath d='M0 48L12 48M0 48L0 36'/%3E%3Cpath d='M48 48L36 48M48 48L48 36'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* =============================================
+   VALENTINE THEME
+   ============================================= */
+
+/* Dark Mode Valentine */
+.valentine-theme.dark,
+.dark.valentine-theme,
+.dark .valentine-theme {
+  --background: 340 20% 4%;
+  --foreground: 340 30% 95%;
+  --card: 340 15% 7%;
+  --card-foreground: 340 30% 95%;
+  --popover: 340 15% 7%;
+  --popover-foreground: 340 30% 95%;
+  --primary: 340 80% 55%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 340 40% 15%;
+  --secondary-foreground: 340 60% 90%;
+  --muted: 340 10% 12%;
+  --muted-foreground: 340 20% 65%;
+  --accent: 340 50% 12%;
+  --accent-foreground: 340 80% 55%;
+  --border: 340 40% 20%;
+  --input: 340 30% 15%;
+  --ring: 340 80% 55%;
+}
+
+/* Light Mode Valentine */
+.valentine-theme:not(.dark),
+.light.valentine-theme,
+.light .valentine-theme {
+  --background: 340 30% 97%;
+  --foreground: 20 14.3% 4.1%;
+  --card: 340 20% 99%;
+  --card-foreground: 20 14.3% 4.1%;
+  --popover: 340 20% 99%;
+  --popover-foreground: 20 14.3% 4.1%;
+  --primary: 340 80% 45%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 340 40% 92%;
+  --secondary-foreground: 24 9.8% 10%;
+  --muted: 340 25% 94%;
+  --muted-foreground: 25 5.3% 44.7%;
+  --accent: 340 40% 92%;
+  --accent-foreground: 24 9.8% 10%;
+  --border: 340 30% 82%;
+  --input: 340 20% 88%;
+  --ring: 340 80% 55%;
+}
+
+/* ---- Valentine Header Pattern (Dark Mode) ---- */
+.valentine-theme.dark header,
+.dark.valentine-theme header {
+  background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 30 C20 30 10 22 10 16 C10 12 13 10 16 10 C18 10 19.5 11 20 12.5 C20.5 11 22 10 24 10 C27 10 30 12 30 16 C30 22 20 30 20 30Z' fill='none' stroke='%23e74c6f' stroke-opacity='0.06' stroke-width='0.8'/%3E%3C/svg%3E");
+}
+
+/* ---- Valentine Header Pattern (Light Mode) ---- */
+.valentine-theme:not(.dark) header {
+  background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 30 C20 30 10 22 10 16 C10 12 13 10 16 10 C18 10 19.5 11 20 12.5 C20.5 11 22 10 24 10 C27 10 30 12 30 16 C30 22 20 30 20 30Z' fill='none' stroke='%23be185d' stroke-opacity='0.07' stroke-width='0.8'/%3E%3C/svg%3E");
+}
+
+/* ---- Valentine Background Pattern (Dark Mode) ---- */
+.valentine-theme.dark body,
+.dark.valentine-theme body,
+.valentine-theme.dark .bg-background,
+.dark.valentine-theme .bg-background {
+  background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 30 C20 30 10 22 10 16 C10 12 13 10 16 10 C18 10 19.5 11 20 12.5 C20.5 11 22 10 24 10 C27 10 30 12 30 16 C30 22 20 30 20 30Z' fill='none' stroke='%23e74c6f' stroke-opacity='0.04' stroke-width='0.8'/%3E%3C/svg%3E");
+}
+
+/* ---- Valentine Background Pattern (Light Mode) ---- */
+.valentine-theme:not(.dark) body,
+.valentine-theme:not(.dark) .bg-background {
+  background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 30 C20 30 10 22 10 16 C10 12 13 10 16 10 C18 10 19.5 11 20 12.5 C20.5 11 22 10 24 10 C27 10 30 12 30 16 C30 22 20 30 20 30Z' fill='none' stroke='%23be185d' stroke-opacity='0.05' stroke-width='0.8'/%3E%3C/svg%3E");
+}
+
+/* ---- Valentine Card Pattern ---- */
+.valentine-theme .bg-card,
+.valentine-theme .card {
+  border: 1px solid rgba(231, 76, 111, 0.15) !important;
+  background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 30 C20 30 10 22 10 16 C10 12 13 10 16 10 C18 10 19.5 11 20 12.5 C20.5 11 22 10 24 10 C27 10 30 12 30 16 C30 22 20 30 20 30Z' fill='none' stroke='%23e74c6f' stroke-opacity='0.08' stroke-width='1'/%3E%3C/svg%3E");
+}
+
+/* ---- Valentine Dialog Pattern ---- */
+.valentine-theme [role="dialog"] {
+  border: 1px solid rgba(231, 76, 111, 0.15) !important;
+  background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 30 C20 30 10 22 10 16 C10 12 13 10 16 10 C18 10 19.5 11 20 12.5 C20.5 11 22 10 24 10 C27 10 30 12 30 16 C30 22 20 30 20 30Z' fill='none' stroke='%23e74c6f' stroke-opacity='0.08' stroke-width='1'/%3E%3C/svg%3E");
+}
+
+/* =============================================
+   ANIMATIONS
+   ============================================= */
+@keyframes swing {
+
+  0%,
+  100% {
+    transform: rotate(-3deg);
+  }
+
+  50% {
+    transform: rotate(3deg);
+  }
+}
+
+.animate-swing {
+  animation: swing ease-in-out infinite;
+}
+
+/* Valentine floating hearts */
+@keyframes valentine-float-1 {
+
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+
+  25% {
+    transform: translateY(-12px) rotate(5deg);
+  }
+
+  50% {
+    transform: translateY(-6px) rotate(-3deg);
+  }
+
+  75% {
+    transform: translateY(-16px) rotate(2deg);
+  }
+}
+
+@keyframes valentine-float-2 {
+
+  0%,
+  100% {
+    transform: translateX(-50%) translateY(0) rotate(0deg);
+  }
+
+  33% {
+    transform: translateX(-50%) translateY(-18px) rotate(-4deg);
+  }
+
+  66% {
+    transform: translateX(-50%) translateY(-8px) rotate(3deg);
+  }
+}
+
+@keyframes valentine-float-3 {
+
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+
+  30% {
+    transform: translateY(-10px) rotate(-5deg);
+  }
+
+  60% {
+    transform: translateY(-20px) rotate(3deg);
+  }
+}
+
+.animate-valentine-float-1 {
+  animation: valentine-float-1 5s ease-in-out infinite;
+}
+
+.animate-valentine-float-2 {
+  animation: valentine-float-2 6s ease-in-out infinite;
+}
+
+.animate-valentine-float-3 {
+  animation: valentine-float-3 7s ease-in-out infinite;
+}
